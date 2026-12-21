@@ -2,6 +2,8 @@
 
 **Git ve GitHub komutlarını oynayarak öğren.** Tarayıcıda çalışan, kurulum gerektirmeyen, tamamen Türkçe bir macera oyunu.
 
+> 🎮 **Hemen oyna:** https://yigitcelik.github.io/git-quest/
+
 Bir terminalin karşısındasın. 15 görev, 4 bölüm: `git init`'ten `git rebase`'e, `git push`'tan pull request açmaya kadar her şeyi **gerçek komutları yazarak** öğreniyorsun. Oyunun içindeki sanal Git motoru her komutunu işler; depo durumu, dallar ve commit grafiği anlık olarak sağ panelde güncellenir.
 
 ## ✨ Özellikler
