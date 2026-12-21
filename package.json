@@ -1,0 +1,19 @@
+{
+  "name": "git-quest",
+  "version": "1.0.0",
+  "description": "Git ve GitHub komutlarını terminal simülasyonunda oynayarak öğreten tarayıcı oyunu.",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/playthrough.js"
+  },
+  "keywords": [
+    "git",
+    "github",
+    "game",
+    "ogrenme",
+    "terminal",
+    "turkce"
+  ]
+}

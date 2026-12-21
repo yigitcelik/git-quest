@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git Quest — Git ve GitHub Öğrenme Oyunu</title>
+    <meta
+      name="description"
+      content="Git ve GitHub komutlarını gerçek bir terminal simülasyonunda oynayarak öğren. 15 görev, 4 bölüm."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">⌥</div>
+        <div>
+          <h1>GIT QUEST</h1>
+          <p>terminalde geçen bir macera</p>
+        </div>
+      </div>
+
+      <div class="xp-wrap">
+        <div class="xp-top">
+          <span id="playerLevel">Seviye 1</span>
+          <span id="xpText">0 / 200 XP</span>
+        </div>
+        <div class="xp-bar"><div id="xpFill"></div></div>
+        <div class="xp-sub"><span id="progressText">0 / 15 görev</span><span id="starText">★ 0</span></div>
+      </div>
+
+      <nav class="top-actions">
+        <button id="btnMap" class="ghost" title="Görev haritası">🗺️ <span>Görevler</span></button>
+        <button id="btnCheat" class="ghost" title="Komut kopya kağıdı">📜 <span>Kopya Kağıdı</span></button>
+        <button id="btnReset" class="ghost danger" title="Oyunu sıfırla">♻️</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <!-- SOL: GÖREV -->
+      <aside class="panel mission-panel">
+        <div class="chapter-badge" id="chapterBadge">BÖLÜM 1 · TEMELLER</div>
+        <h2 id="missionTitle">
+          <span id="missionIcon">🚀</span>
+          <span id="missionName">Depoyu Başlat</span>
+        </h2>
+        <p class="story" id="missionStory"></p>
+
+        <div class="goal">
+          <span class="goal-label">🎯 Hedef</span>
+          <p id="missionGoal"></p>
+        </div>
+
+        <ul class="tasks" id="taskList"></ul>
+
+        <div class="hint-box" id="hintBox" hidden></div>
+
+        <div class="mission-actions">
+          <button id="btnHint" class="btn-hint">💡 İpucu</button>
+          <button id="btnCheck" class="btn-check">✅ Kontrol</button>
+          <button id="btnSkip" class="ghost small">⏭️ Atla</button>
+        </div>
+
+        <p class="tip" id="missionTip"></p>
+      </aside>
+
+      <!-- ORTA: TERMİNAL -->
+      <section class="panel terminal-panel">
+        <div class="term-head">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="term-title">oyuncu@gitquest: ~/proje</span>
+          <button id="btnClear" class="mini" title="Terminali temizle">temizle</button>
+        </div>
+        <div class="term-body" id="termBody" tabindex="0"></div>
+        <form class="term-input" id="termForm" autocomplete="off">
+          <span class="prompt">➜</span>
+          <span class="path">~/proje</span>
+          <span class="git-branch" id="promptBranch">git:(main)</span>
+          <input
+            id="cmdInput"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="komut yaz... (yardım için: help)"
+          />
+        </form>
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <!-- SAĞ: DEPO -->
+      <aside class="panel repo-panel">
+        <div class="repo-head">
+          <h3>Depo Durumu</h3>
+          <span class="branch-pill" id="repoBranch">main</span>
+        </div>
+        <div class="repo-status" id="repoStatus"></div>
+
+        <div class="repo-section">
+          <h4>Çalışma Klasörü</h4>
+          <ul class="file-list" id="fileList"></ul>
+        </div>
+
+        <div class="repo-section">
+          <h4>Sahne <span class="muted small">(index)</span></h4>
+          <ul class="file-list" id="stageList"></ul>
+        </div>
+
+        <div class="repo-section">
+          <h4>Dallar</h4>
+          <ul class="file-list" id="branchList"></ul>
+        </div>
+
+        <div class="repo-section grow">
+          <h4>Commit Grafiği</h4>
+          <div class="graph-wrap" id="graph"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- GÖREV HARİTASI -->
+    <div class="overlay" id="mapOverlay" hidden>
+      <div class="modal wide">
+        <div class="modal-head">
+          <h2>🗺️ Görev Haritası</h2>
+          <button class="icon-btn" data-close>✕</button>
+        </div>
+        <div id="mapBody"></div>
+      </div>
+    </div>
+
+    <!-- KOPYA KAĞIDI -->
+    <div class="overlay" id="cheatOverlay" hidden>
+      <div class="modal wide">
+        <div class="modal-head">
+          <h2>📜 Komut Kopya Kağıdı</h2>
+          <button class="icon-btn" data-close>✕</button>
+        </div>
+        <div class="cheat-grid" id="cheatBody"></div>
+      </div>
+    </div>
+
+    <!-- GÖREV TAMAMLANDI -->
+    <div class="overlay" id="doneOverlay" hidden>
+      <div class="modal done-modal">
+        <div class="confetti" id="confetti"></div>
+        <div class="done-emoji">🎉</div>
+        <h2 id="doneTitle">Görev Tamamlandı!</h2>
+        <p id="doneText"></p>
+        <div class="stars" id="doneStars">★★★</div>
+        <div class="xp-badge" id="doneXp">+50 XP</div>
+        <button class="btn-primary" id="btnNext">Sonraki Görev →</button>
+      </div>
+    </div>
+
+    <!-- FİNAL -->
+    <div class="overlay" id="finalOverlay" hidden>
+      <div class="modal done-modal final">
+        <div class="confetti" id="confettiFinal"></div>
+        <div class="done-emoji">🏆</div>
+        <h2>Tebrikler, Git Ustası!</h2>
+        <p>
+          Tüm görevleri tamamladın. Artık gerçek bir terminalde git init'ten rebase'e kadar her şeyi yapabilirsin.
+          Sıradaki adım: kendi projeni GitHub'a yükle!
+        </p>
+        <div class="final-stats" id="finalStats"></div>
+        <button class="btn-primary" id="btnRestart">Baştan Oyna</button>
+      </div>
+    </div>
+
+    <!-- SIFIRLAMA ONAYI -->
+    <div class="overlay" id="resetOverlay" hidden>
+      <div class="modal small-modal">
+        <h2>♻️ Oyunu sıfırla?</h2>
+        <p>Tüm ilerlemen (XP, yıldızlar, tamamlanan görevler) silinecek. Emin misin?</p>
+        <div class="row">
+          <button class="ghost" data-close>Vazgeç</button>
+          <button class="btn-danger" id="btnConfirmReset">Evet, sıfırla</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <script src="js/engine.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
